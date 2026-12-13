@@ -35,7 +35,19 @@ jobs:
       - name: Install ldid
         shell: bash
         run: brew install ldid
-
+           
+           - name: Check Preferences framework
+        shell: bash
+        run: |
+          echo "Checking Theos SDKs..."
+          find "$THEOS/sdks" \
+            \( -name "Preferences.framework" -o -name "Preferences.tbd" \) \
+            -print
+          echo "Checking Theos libraries..."
+          find "$THEOS/vendor" \
+            \( -name "Preferences.framework" -o -name "Preferences.tbd" \) \
+            -print
+            
       - name: Build package
         shell: bash
         run: |
