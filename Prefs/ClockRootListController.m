@@ -1,4 +1,3 @@
-
 #import <UIKit/UIKit.h>
 #import <Preferences/PSListController.h>
 #import <Preferences/PSSpecifier.h>
@@ -41,7 +40,7 @@
 
 - (PSSpecifier *)makeSpecifier:(NSString *)name
                            key:(NSString *)key
-                          cell:(PSSpecifierCell)cell
+                          cell:(PSCellType)cell
                        default:(id)value {
 
     PSSpecifier *specifier =
