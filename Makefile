@@ -17,5 +17,7 @@ ClockPrefs_CFLAGS = -fobjc-arc
 ClockPrefs_FRAMEWORKS = UIKit CoreFoundation
 ClockPrefs_INSTALL_PATH = /Library/PreferenceBundles
 
+ClockPrefs_LDFLAGS = -Wl,-undefined,dynamic_lookup
+
 include $(THEOS_MAKE_PATH)/tweak.mk
 include $(THEOS_MAKE_PATH)/bundle.mk
