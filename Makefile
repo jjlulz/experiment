@@ -15,7 +15,6 @@ BUNDLE_NAME = ClockPrefs
 ClockPrefs_FILES = Prefs/ClockRootListController.m
 ClockPrefs_CFLAGS = -fobjc-arc
 ClockPrefs_FRAMEWORKS = UIKit CoreFoundation
-ClockPrefs_PRIVATE_FRAMEWORKS = Preferences
 ClockPrefs_INSTALL_PATH = /Library/PreferenceBundles
 
 include $(THEOS_MAKE_PATH)/tweak.mk
