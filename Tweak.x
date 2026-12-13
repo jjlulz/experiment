@@ -1693,15 +1693,6 @@ static void LGPublishArtworkRect(UIView *artworkView) {
 }
 %end
 
-%group LGModernClock
-
-%hook CSProminentTimeView
-- (void)didMoveToWindow { %orig; LGClockHostDidMove((UIView *)self); }
-- (void)layoutSubviews { %orig; LGClockHostDidLayout((UIView *)self); }
-%end
-
-%end
-
 %hook SBFLockScreenDateView
 - (void)didMoveToWindow {
     %orig;
@@ -1810,7 +1801,17 @@ static void LGPublishArtworkRect(UIView *artworkView) {
 }
 %end
 
+%end // LGClockRewrite
+
+// This group MUST be outside LGClockRewrite.
+%group LGModernClock
+
+%hook CSProminentTimeView
+- (void)didMoveToWindow { %orig; LGClockHostDidMove((UIView *)self); }
+- (void)layoutSubviews { %orig; LGClockHostDidLayout((UIView *)self); }
 %end
+
+%end // LGModernClock
 
 %ctor {
     if (objc_getClass("MRUArtworkView")) %init(LGNowPlayingArtwork);
@@ -1843,7 +1844,5 @@ static void LGPublishArtworkRect(UIView *artworkView) {
                 }];
     lgObservePreferenceReload(^{ LGClockReconcilePreferenceReload(); });
     %init(LGClockRewrite);
-    // CSProminentTimeView is not present on iOS 12. Only install this
-    // hook group on systems that actually provide the modern host class.
     if (objc_getClass("CSProminentTimeView")) %init(LGModernClock);
 }
