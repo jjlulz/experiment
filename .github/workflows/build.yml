@@ -36,7 +36,7 @@ jobs:
         shell: bash
         run: brew install ldid
            
-           - name: Check Preferences framework
+      - name: Check Preferences framework
         shell: bash
         run: |
           echo "Checking Theos SDKs..."
