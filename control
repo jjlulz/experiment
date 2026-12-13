@@ -1,0 +1,9 @@
+Package: com.jjlulz.clockios12
+Name: Clock (iOS 12 Glass Port)
+Version: 0.2.0
+Architecture: iphoneos-arm
+Description: iOS 12 lock-screen clock with Liquid Glass mask and backdrop integration.
+Maintainer: jjlulz
+Author: jjlulz
+Section: Tweaks
+Depends: mobilesubstrate

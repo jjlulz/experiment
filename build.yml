@@ -1,0 +1,51 @@
+name: Build Clock iOS 12 Glass Port
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install Theos and SDKs
+        shell: bash
+        run: |
+          export THEOS="$GITHUB_WORKSPACE/theos"
+          echo "THEOS=$THEOS" >> "$GITHUB_ENV"
+          git clone --recursive https://github.com/theos/theos.git "$THEOS"
+          if ! git -C "$THEOS/sdks" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+            rm -rf "$THEOS/sdks"
+            git clone https://github.com/theos/sdks.git "$THEOS/sdks"
+          fi
+
+      - name: Configure environment
+        shell: bash
+        run: |
+          echo "$THEOS/bin" >> "$GITHUB_PATH"
+          xcode-select -p
+          clang --version
+          make --version
+
+      - name: Install ldid
+        shell: bash
+        run: brew install ldid
+
+      - name: Build package
+        shell: bash
+        run: |
+          set -o pipefail
+          make clean
+          make package FINALPACKAGE=1
+
+      - name: Upload Debian package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Clock-iOS12-Glass-deb
+          path: packages/*.deb
+          if-no-files-found: error
